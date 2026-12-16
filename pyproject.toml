@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keggfill"
+dynamic = ["version"]
+description = "Recover the biological processes that KEGG pathway maps show but KGML leaves out."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "David Wuttke" }]
+keywords = ["pathways", "KEGG", "KGML", "LLM", "data integration"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = ["anthropic>=2.16"]
+validation = ["rapidocr_onnxruntime>=1.4"]
+dev = ["pytest", "ruff"]
+
+[tool.hatch.version]
+path = "src/config.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src"]
+sources = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["KEGGfill_env"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,33 @@
+# Install with: pip install -r requirements.txt
+
+# Claude API (step 3); not needed when the prompts are answered by hand
+anthropic==2.16.0
+
+# Validation (validation/validate.py): OCR
+rapidocr_onnxruntime==1.4.4
+# Pulled in by rapidocr_onnxruntime. Pinned so that a new install reads the
+# maps the same way; the first six can change the OCR result.
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+numpy==2.5.5
+pyclipper==1.4.0
+Shapely==2.2.0
+Pillow==13.0.0          # also draws the images of validation/create_image_comp.py
+PyYAML==6.0.4
+six==1.17.0
+tqdm==4.70.1
+
+# Supplementary figure of the validation (validation/create_figures_validation.py)
+matplotlib==3.11.2
+# Pulled in by matplotlib
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6
+
+# Tests and linting
+pytest==9.2.0
+ruff==0.17.6

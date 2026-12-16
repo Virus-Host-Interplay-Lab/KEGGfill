@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+KEGGfill_env/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+*.key
+credentials.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# KEGG files (KGML, map images) may not be redistributed
+data/kegg/*
+!data/kegg/.gitkeep
+
+# Run output, contains KEGG files as well
+results/*
+!results/.gitkeep
+
+# Text read from the KEGG map images
+validation/output/
+
+# Local working notes
+docs/

@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "description": "P1, P2, ..."},
+          "label": {"type": "string", "description": "Text exactly as printed, line breaks joined with a space"},
+          "kind": {"type": "string", "enum": ["process", "stimulus", "molecule_group", "organism_group", "cell_or_tissue", "place", "gene_name", "drawing", "drawing_label", "structure_text", "annotation", "heading"]},
+          "x": {"type": "integer", "description": "Centre of the text, pixels from the left"},
+          "y": {"type": "integer", "description": "Centre of the text, pixels from the top"},
+          "width": {"type": "integer"},
+          "height": {"type": "integer"},
+          "region": {"type": "array", "items": {"type": "integer"}, "description": "For a label that names a whole drawn object (a drawn cell or tissue, a virus particle or organism, a molecule drawn as a shape, or a drawing): centre x, centre y, width and height of the whole object. Empty for every other label"},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "evidence": {"type": "string"}
+        },
+        "required": ["id", "label", "kind", "x", "y", "width", "height", "region", "confidence", "evidence"],
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {"$ref": "#/$defs/node"},
+          "target": {"$ref": "#/$defs/node"},
+          "arrow_head": {"type": "string", "enum": ["arrow", "bar", "none"]},
+          "line_style": {"type": "string", "enum": ["solid", "dashed"], "description": "dashed if the line has gaps anywhere along its length"},
+          "through_dna": {"type": "boolean", "description": "true if the line passes the small circle marked DNA (gene expression)"},
+          "on_entry": {"type": "string", "description": "id of the line entry drawn on this bond; empty for every other edge"},
+          "linkage": {"type": "string", "description": "number printed where this bond meets the label nearer to the root; empty if none is printed and for every other edge"},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "evidence": {"type": "string"}
+        },
+        "required": ["source", "target", "arrow_head", "line_style", "through_dna", "on_entry", "linkage", "confidence", "evidence"],
+        "additionalProperties": false
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "required": ["processes", "edges", "notes"],
+  "additionalProperties": false,
+  "$defs": {
+    "node": {
+      "type": "object",
+      "properties": {
+        "kind": {"type": "string", "enum": ["entry", "process"]},
+        "id": {"type": "string", "description": "KGML entry id, or a label id such as P1"}
+      },
+      "required": ["kind", "id"],
+      "additionalProperties": false
+    }
+  }
+}
